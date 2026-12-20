@@ -4,257 +4,386 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>The Asmodeusy Club - Image Hosting</title>
+<title>The Asmodeusy Club - Free Image Hosting</title>
+<meta name="description" content="Upload, host and share your images instantly with The Asmodeusy Club.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-* {
-    box-sizing: border-box;
+:root {
+  --bg: #080b14;
+  --panel: #101625;
+  --panel2: #151d30;
+  --border: #263149;
+  --text: #f5f7ff;
+  --muted: #929db5;
+  --purple: #9565ff;
+  --blue: #438cff;
 }
-
+* { box-sizing: border-box; }
 body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f5f7fb;
-    color: #172033;
+  margin: 0;
+  font-family: Inter, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 50% -20%, #30205d 0%, transparent 48%),
+    radial-gradient(ellipse at 100% 50%, #101d40 0%, transparent 35%),
+    var(--bg);
+  min-height: 100vh;
 }
-
 header {
-    background: #ffffff;
-    padding: 22px 8%;
-    border-bottom: 1px solid #e5e7eb;
-    font-size: 23px;
-    font-weight: bold;
+  height: 76px;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7%;
+  background: rgba(8,11,20,.7);
+  backdrop-filter: blur(15px);
 }
-
-main {
-    max-width: 750px;
-    margin: 65px auto;
-    padding: 20px;
+.logo { display:flex; align-items:center; gap:12px; font-weight:800; font-size:19px; letter-spacing:-.6px; }
+.logo-icon {
+  width:39px;height:39px;border-radius:12px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,#a36bff,#477bff);
+  box-shadow:0 5px 25px #8254ff55;
+  font-size:20px;
 }
-
-h1 {
-    text-align: center;
-    font-size: 36px;
+.header-tag { color:#a9b4ca; font-size:12px; border:1px solid var(--border); padding:9px 14px; border-radius:30px; }
+main { max-width:960px; margin:auto; padding:75px 22px 50px; }
+.hero { text-align:center; margin-bottom:38px; }
+.eyebrow {
+  display:inline-block; color:#c1a8ff; background:#9b6bff18;
+  border:1px solid #9b6bff40; padding:8px 14px;
+  border-radius:30px; font-size:11px; font-weight:700; letter-spacing:1.3px;
 }
-
-.description {
-    text-align: center;
-    color: #667085;
-    line-height: 1.6;
+h1 { font-size:clamp(35px,6vw,58px); line-height:1.12; letter-spacing:-2.5px; margin:22px 0 14px; }
+.gradient { background:linear-gradient(100deg,#b68aff,#6a9dff); color:transparent; background-clip:text; }
+.subtitle { color:var(--muted); font-size:15px; line-height:1.8; max-width:530px; margin:auto; }
+.upload-card {
+  background:linear-gradient(145deg,#141c2d,#0e1524);
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:28px;
+  box-shadow:0 25px 80px #0005;
 }
-
-.upload-box {
-    background: white;
-    padding: 35px;
-    border-radius: 16px;
-    border: 1px solid #e5e7eb;
-    text-align: center;
-    margin-top: 35px;
+.dropzone {
+  min-height:270px; border:2px dashed #48577a;
+  border-radius:16px; display:flex; flex-direction:column;
+  justify-content:center; align-items:center; text-align:center;
+  padding:25px; cursor:pointer; transition:.25s;
+  background:linear-gradient(135deg,#9b6bff08,#438cff08);
 }
-
-input {
-    margin: 25px auto;
-    display: block;
-    max-width: 100%;
+.dropzone:hover,.dropzone.dragover { border-color:#9d76ff; background:#8c65ff12; }
+.upload-icon {
+  width:65px;height:65px;border-radius:20px;
+  background:linear-gradient(135deg,#9b6bff25,#438cff25);
+  display:grid;place-items:center;font-size:29px;margin-bottom:17px;
 }
-
-button {
-    background: #2563eb;
-    color: white;
-    border: none;
-    padding: 14px 30px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 16px;
+.dropzone h3 { font-size:17px; margin:0 0 9px; }
+.dropzone p { font-size:12px;color:var(--muted);margin:0 0 18px; }
+.browse-btn {
+  background:linear-gradient(110deg,#945cff,#4b82ff);
+  color:white;border:0;border-radius:9px;padding:12px 22px;
+  font-weight:700;font-size:12px;cursor:pointer;
+  box-shadow:0 6px 22px #805cff35;
 }
-
-button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
+#fileInput { display:none; }
+.file-info { color:#9daac2; font-size:11px; margin-top:17px; }
+.preview-area { display:none; margin-top:20px; }
+.preview-area img { max-width:100%; max-height:260px; border-radius:12px; display:block; margin:auto; object-fit:contain; }
+.file-name { text-align:center; font-size:12px; color:#c3cce0; margin-top:12px; word-break:break-all; }
+.upload-btn {
+  display:block;width:100%; margin-top:22px;padding:15px;
+  border:0;border-radius:11px;color:white;
+  background:linear-gradient(100deg,#955cff,#477eff);
+  font-size:14px;font-weight:800;cursor:pointer;
+  transition:.2s;
 }
-
-#status {
-    margin-top: 20px;
-    overflow-wrap: anywhere;
+.upload-btn:hover { filter:brightness(1.12); transform:translateY(-1px); }
+.upload-btn:disabled { opacity:.5;cursor:not-allowed;transform:none; }
+.progress-wrap { display:none; margin-top:20px; }
+.progress-top { display:flex;justify-content:space-between;font-size:12px;color:#b8c3d8;margin-bottom:9px; }
+.progress-bg { height:7px;background:#273149;border-radius:20px;overflow:hidden; }
+.progress-bar { width:0;height:100%;background:linear-gradient(90deg,#a06aff,#4a91ff);transition:width .2s; }
+.status { text-align:center;font-size:12px;color:#aab6cc;margin-top:13px; }
+.result {
+  display:none;margin-top:22px;padding:20px;
+  border:1px solid #347d6a;background:#10241f;border-radius:14px;
 }
-
-#result {
-    display: none;
-    margin-top: 25px;
+.success { color:#65e6b5;font-weight:800;font-size:15px;margin-bottom:13px; }
+.result img { max-width:100%;max-height:180px;border-radius:9px;display:block;margin:0 auto 15px; }
+.link-label { font-size:11px;color:#9baac0;margin:12px 0 7px; }
+.link-row { display:flex;gap:8px; }
+.link-row input {
+  flex:1;min-width:0;background:#0b1716;border:1px solid #31564b;
+  color:#c6ffe8;padding:11px;border-radius:8px;font-size:11px;
 }
-
-#preview {
-    max-width: 100%;
-    max-height: 300px;
-    border-radius: 10px;
-    margin: 15px 0;
+.copy-btn {
+  border:0;background:#237a5b;color:white;border-radius:8px;
+  padding:0 15px;font-weight:700;cursor:pointer;font-size:11px;
 }
-
-#imageLink {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #ddd;
-    border-radius: 7px;
-    margin-bottom: 12px;
+.error { color:#ff8d9a; }
+.features { display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:28px; }
+.feature {
+  background:#111827aa;border:1px solid #202b40;
+  border-radius:13px;padding:19px 15px;text-align:center;
 }
-
-footer {
-    text-align: center;
-    color: #888;
-    padding: 30px;
+.feature-icon { font-size:21px;margin-bottom:10px; }
+.feature strong { display:block;font-size:12px;margin-bottom:6px; }
+.feature span { color:var(--muted);font-size:10px;line-height:1.5; }
+footer { border-top:1px solid #1d2638;text-align:center;padding:25px 15px;color:#75819a;font-size:11px; }
+footer b { color:#b7a0ff; }
+@media(max-width:600px) {
+  header { padding:0 18px;height:65px; }
+  .logo { font-size:15px; }
+  .header-tag { font-size:10px;padding:7px 9px; }
+  main { padding:52px 15px 38px; }
+  .upload-card { padding:15px; }
+  .dropzone { min-height:235px; }
+  .features { grid-template-columns:1fr;gap:10px; }
+  .feature { display:flex;align-items:center;text-align:left;gap:13px;padding:14px; }
+  .feature-icon { margin:0; }
 }
 </style>
 </head>
 
 <body>
-
 <header>
-    The Asmodeusy Club
+  <div class="logo">
+    <div class="logo-icon">A</div>
+    <span>The Asmodeusy Club</span>
+  </div>
+  <div class="header-tag">✦ FREE IMAGE HOSTING</div>
 </header>
 
 <main>
+  <section class="hero">
+    <div class="eyebrow">✦ YOUR IMAGES, YOUR LINKS</div>
+    <h1>Upload. Share.<br><span class="gradient">That's It.</span></h1>
+    <p class="subtitle">A simple, powerful place to host your images. Upload your photos and get shareable direct links in seconds.</p>
+  </section>
 
-    <h1>Free Image Hosting</h1>
-
-    <p class="description">
-        Upload your images and get shareable links instantly.
-    </p>
-
-    <div class="upload-box">
-
-        <h2>Upload Your Image</h2>
-
-        <input
-            type="file"
-            id="file"
-            accept="image/jpeg,image/png,image/webp,image/gif"
-        >
-
-        <button id="upload">
-            Upload Image
-        </button>
-
-        <div id="status"></div>
-
-        <div id="result">
-
-            <h3>Your Image</h3>
-
-            <img id="preview" alt="Uploaded image">
-
-            <h3>Direct Image Link</h3>
-
-            <input
-                type="text"
-                id="imageLink"
-                readonly
-            >
-
-            <button id="copy">
-                Copy Image Link
-            </button>
-
-        </div>
-
+  <section class="upload-card">
+    <div class="dropzone" id="dropzone">
+      <div class="upload-icon">☁️</div>
+      <h3>Drop your image here</h3>
+      <p>Drag and drop your image or browse from your device</p>
+      <button class="browse-btn" type="button" id="browseBtn">Choose Image</button>
+      <div class="file-info">PNG · JPG · JPEG · GIF · WEBP</div>
     </div>
 
+    <input type="file" id="fileInput" accept="image/*">
+
+    <div class="preview-area" id="previewArea">
+      <img id="preview" alt="Selected image preview">
+      <div class="file-name" id="fileName"></div>
+    </div>
+
+    <button class="upload-btn" id="uploadBtn" disabled>↑ Upload Image</button>
+
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-top">
+        <span id="progressText">Uploading...</span>
+        <span id="progressPercent">0%</span>
+      </div>
+      <div class="progress-bg"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="status" id="status"></div>
+    </div>
+
+    <div class="result" id="result">
+      <div class="success">✓ Your image is uploaded successfully!</div>
+      <img id="resultPreview" alt="Uploaded image">
+      <div class="link-label">DIRECT IMAGE LINK</div>
+      <div class="link-row">
+        <input id="directLink" readonly>
+        <button class="copy-btn" data-copy="directLink">Copy</button>
+      </div>
+      <div class="link-label">IMAGE PAGE LINK</div>
+      <div class="link-row">
+        <input id="pageLink" readonly>
+        <button class="copy-btn" data-copy="pageLink">Copy</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="feature">
+      <div class="feature-icon">⚡</div>
+      <div><strong>Fast Uploads</strong><span>Upload your images in seconds.</span></div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🔗</div>
+      <div><strong>Easy Sharing</strong><span>Copy and share your image links.</span></div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🌙</div>
+      <div><strong>Clean Experience</strong><span>Simple, modern and distraction-free.</span></div>
+    </div>
+  </section>
 </main>
 
 <footer>
-    © 2026 The Asmodeusy Club. All rights reserved.
+  © 2026 <b>The Asmodeusy Club</b> · Image Hosting
 </footer>
 
 <script>
-
 const CLOUD_NAME = "wamdztp9";
 const UPLOAD_PRESET = "TheAsmodeusyClub";
 
-const fileInput = document.getElementById("file");
-const uploadButton = document.getElementById("upload");
+const fileInput = document.getElementById("fileInput");
+const dropzone = document.getElementById("dropzone");
+const browseBtn = document.getElementById("browseBtn");
+const uploadBtn = document.getElementById("uploadBtn");
+const previewArea = document.getElementById("previewArea");
+const preview = document.getElementById("preview");
+const fileName = document.getElementById("fileName");
+const progressWrap = document.getElementById("progressWrap");
+const progressBar = document.getElementById("progressBar");
+const progressPercent = document.getElementById("progressPercent");
+const progressText = document.getElementById("progressText");
 const status = document.getElementById("status");
 const result = document.getElementById("result");
 
-uploadButton.addEventListener("click", async function() {
+let selectedFile = null;
+let previewURL = null;
 
-    const file = fileInput.files[0];
-
-    if (!file) {
-        status.textContent = "Please select an image first.";
-        return;
-    }
-
-    if (!file.type.startsWith("image/")) {
-        status.textContent = "Please select a valid image.";
-        return;
-    }
-
-    uploadButton.disabled = true;
-    status.textContent = "Uploading your image...";
-    result.style.display = "none";
-
-    try {
-
-        const formData = new FormData();
-
-        formData.append("file", file);
-        formData.append("upload_preset", UPLOAD_PRESET);
-
-        const response = await fetch(
-            `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`,
-            {
-                method: "POST",
-                body: formData
-            }
-        );
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            throw new Error(
-                data.error?.message || "Upload failed"
-            );
-        }
-
-        document.getElementById("preview").src = data.secure_url;
-
-        document.getElementById("imageLink").value = data.secure_url;
-
-        result.style.display = "block";
-
-        status.textContent = "Image uploaded successfully!";
-
-    } catch (error) {
-
-        status.textContent = "Upload error: " + error.message;
-
-    } finally {
-
-        uploadButton.disabled = false;
-
-    }
-
+browseBtn.addEventListener("click", () => fileInput.click());
+dropzone.addEventListener("click", (e) => {
+  if (e.target !== browseBtn) fileInput.click();
 });
 
-document.getElementById("copy").addEventListener("click", async function() {
-
-    const link = document.getElementById("imageLink").value;
-
-    try {
-
-        await navigator.clipboard.writeText(link);
-        status.textContent = "Image link copied successfully!";
-
-    } catch (error) {
-
-        document.getElementById("imageLink").select();
-        status.textContent = "Please copy the selected link.";
-
-    }
-
+fileInput.addEventListener("change", () => {
+  if (fileInput.files.length) selectFile(fileInput.files[0]);
 });
 
+function selectFile(file) {
+  if (!file.type.startsWith("image/")) {
+    alert("Please select a valid image file.");
+    return;
+  }
+
+  if (file.size > 10 * 1024 * 1024) {
+    alert("Image size must be 10 MB or less.");
+    return;
+  }
+
+  selectedFile = file;
+  if (previewURL) URL.revokeObjectURL(previewURL);
+  previewURL = URL.createObjectURL(file);
+
+  preview.src = previewURL;
+  fileName.textContent = file.name + " · " + (file.size / 1024 / 1024).toFixed(2) + " MB";
+  previewArea.style.display = "block";
+  uploadBtn.disabled = false;
+  result.style.display = "none";
+  progressWrap.style.display = "none";
+  status.textContent = "";
+}
+
+["dragenter", "dragover"].forEach(event => {
+  dropzone.addEventListener(event, e => {
+    e.preventDefault();
+    dropzone.classList.add("dragover");
+  });
+});
+
+["dragleave", "drop"].forEach(event => {
+  dropzone.addEventListener(event, e => {
+    e.preventDefault();
+    dropzone.classList.remove("dragover");
+  });
+});
+
+dropzone.addEventListener("drop", e => {
+  const file = e.dataTransfer.files[0];
+  if (file) selectFile(file);
+});
+
+uploadBtn.addEventListener("click", () => {
+  if (!selectedFile) return;
+
+  uploadBtn.disabled = true;
+  result.style.display = "none";
+  progressWrap.style.display = "block";
+  progressBar.style.width = "0%";
+  progressPercent.textContent = "0%";
+  progressText.textContent = "Uploading image...";
+  status.textContent = "Please wait while your image is being uploaded.";
+
+  const formData = new FormData();
+  formData.append("file", selectedFile);
+  formData.append("upload_preset", UPLOAD_PRESET);
+
+  const xhr = new XMLHttpRequest();
+  xhr.open("POST", `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`);
+
+  xhr.upload.addEventListener("progress", e => {
+    if (e.lengthComputable) {
+      const percent = Math.round((e.loaded / e.total) * 100);
+      progressBar.style.width = percent + "%";
+      progressPercent.textContent = percent + "%";
+    }
+  });
+
+  xhr.onload = () => {
+    uploadBtn.disabled = false;
+
+    let data;
+    try {
+      data = JSON.parse(xhr.responseText);
+    } catch {
+      showError("Unexpected response from upload server.");
+      return;
+    }
+
+    if (xhr.status >= 200 && xhr.status < 300 && data.secure_url) {
+      progressBar.style.width = "100%";
+      progressPercent.textContent = "100%";
+      progressText.textContent = "Upload complete";
+      status.textContent = "Your image is ready to share.";
+
+      document.getElementById("directLink").value = data.secure_url;
+      document.getElementById("pageLink").value = window.location.href.split("?")[0] + "?image=" + encodeURIComponent(data.public_id);
+
+      document.getElementById("resultPreview").src = data.secure_url;
+      result.style.display = "block";
+    } else {
+      showError(data.error?.message || "Upload failed. Please try again.");
+    }
+  };
+
+  xhr.onerror = () => {
+    uploadBtn.disabled = false;
+    showError("Network error. Please check your internet connection.");
+  };
+
+  xhr.send(formData);
+});
+
+function showError(message) {
+  progressText.textContent = "Upload failed";
+  status.textContent = message;
+  status.className = "status error";
+  progressBar.style.width = "0%";
+}
+
+document.querySelectorAll("[data-copy]").forEach(button => {
+  button.addEventListener("click", async () => {
+    const input = document.getElementById(button.dataset.copy);
+    try {
+      await navigator.clipboard.writeText(input.value);
+      button.textContent = "Copied!";
+      setTimeout(() => button.textContent = "Copy", 1500);
+    } catch {
+      input.select();
+      document.execCommand("copy");
+      button.textContent = "Copied!";
+      setTimeout(() => button.textContent = "Copy", 1500);
+    }
+  });
+});
 </script>
-
 </body>
 </html>
